@@ -49,16 +49,17 @@ This script is designed strictly for:
 So Clone this repository:
 
 ```bash
-git clone [https://github.com/PranavU-Coder/macos_rice.git](https://github.com/PranavU-Coder/macos_rice.git)
+git clone https://github.com/PranavU-Coder/macos_rice.git
 cd macos_rice
 ```
-proceed to run the installer-script
+proceed to run the installer-script:
 
-[!NOTE] Please close Firefox before running the script. This ensures the theme applies correctly to the browser window.
+> [!NOTE]
+> Please close Firefox before running the script. This ensures the theme applies correctly to the browser window.
 
 ```bash
-chmod +x install.sh
-./install.sh
+chmod +x installer.sh
+./installer.sh
 ```
 
 **Optional**
@@ -66,7 +67,7 @@ chmod +x install.sh
 If you have a dedicated GPU or modern hardware, you can enable advanced blur effects (Blur My Shell). This looks better but uses more RAM which might be undesirable for older hardware.
 
 ```bash
-./install.sh --full
+./installer.sh --full
 ```
 
 ## Post-Installation
