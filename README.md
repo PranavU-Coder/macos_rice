@@ -5,9 +5,11 @@
 
 ## Motivation
 
-Are you tired of the plain old Ubuntu/GNOME look?
+Are you tired of the plain old GNOME look?
 
 Ricing your desktop can take hours and maybe even days, so how about I simplify that process into **one single command**, instantly transforming your dull desktop settings into a sleek, productivity-suite that MacOS Tahoe 26 is without ever actually owning a MacBook!
+
+There are plans to add even older-versions of the MacOS feel & experience!
 
 ### Before
 <p align="center">
@@ -25,7 +27,7 @@ Ricing your desktop can take hours and maybe even days, so how about I simplify 
 
 ## Features
 * **Full macOS Theming** (Shell, GTK, Icons, Cursors, Wallpaper)
-* **Spotlight Search** (via Ulauncher with custom theme)
+* **Spotlight Search** (via Ulauncher with custom theme, this is a bit-broken for the time-being)
 * **Window Effects** (Magic Lamp minimization, Compiz windows)
 * **Smart Dock** (configured Dash-to-Dock)
 * **Blur Effects** (optional high-performance mode, needs to be triggered while installing)
@@ -35,7 +37,6 @@ All this with one script btw!
 ## Pre-Requisites
 
 This script is designed strictly for:
-- **Debian-based** Linux Distributions (Ubuntu, Pop!_OS, Debian, etc.)
 - **GNOME** Desktop Environment (Versions 42+)
 
 > [!WARNING]
@@ -58,8 +59,8 @@ proceed to run the installer-script:
 > Please close Firefox before running the script. This ensures the theme applies correctly to the browser window.
 
 ```bash
-chmod +x installer.sh
-./installer.sh
+chmod +x install.sh
+./install.sh
 ```
 
 **Optional**
@@ -67,7 +68,7 @@ chmod +x installer.sh
 If you have a dedicated GPU or modern hardware, you can enable advanced blur effects (Blur My Shell). This looks better but uses more RAM which might be undesirable for older hardware.
 
 ```bash
-./installer.sh --full
+./install.sh --full
 ```
 
 ## Post-Installation
