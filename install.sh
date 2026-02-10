@@ -45,12 +45,18 @@ echo -e "${BLUE}[INFO] Installing required packages...${NC}"
 # Update Cache
 if [ "$DISTRO_FAMILY" == "debian" ]; then sudo apt update; fi
 if [ "$DISTRO_FAMILY" == "arch" ]; then sudo pacman -Sy; fi
-if [ "$DISTRO_FAMILY" == "fedora" ]; then sudo dnf check-update; fi
+if [ "$DISTRO_FAMILY" == "fedora" ]; then sudo dnf check-update || true; fi
 
-# Universal Install
 # all PKG_ variables are defined in setup.sh
-$INSTALL_CMD gcc curl wget perl make cmake sassc wmctrl gnome-tweaks flatpak jq imagemagick \
-    $PKG_EXT_MAN $PKG_PIP $PKG_PIPX $PKG_GLIB
+if [ "$DISTRO_FAMILY" == "fedora" ]; then
+    # Fedora is such a pain in the ass
+    sudo dnf install -y --skip-unavailable \
+        gcc curl wget perl make cmake sassc wmctrl gnome-tweaks flatpak jq \
+        $PKG_IMAGEMAGICK $PKG_PIP $PKG_PIPX $PKG_GLIB $PKG_GNOME_EXT
+else
+    $INSTALL_CMD gcc curl wget perl make cmake sassc wmctrl gnome-tweaks flatpak jq \
+        $PKG_IMAGEMAGICK $PKG_EXT_MAN $PKG_PIP $PKG_PIPX $PKG_GLIB $PKG_GNOME_EXT
+fi
 
 
 echo ""

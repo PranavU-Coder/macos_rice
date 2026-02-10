@@ -9,6 +9,8 @@ Are you tired of the plain old GNOME look?
 
 Ricing your desktop can take hours and maybe even days, so how about I simplify that process into **one single command**, instantly transforming your dull desktop settings into a sleek, productivity-suite that MacOS Tahoe 26 is without ever actually owning a MacBook!
 
+This script doesn't expect you to have any applications installed, in fact it can be installed on any fresh debian / arch / RHEL - based systems as long as it has git.
+
 There are plans to add even older-versions of the MacOS feel & experience!
 
 ### Before
@@ -55,9 +57,6 @@ cd macos_rice
 ```
 proceed to run the installer-script:
 
-> [!NOTE]
-> Please close Firefox before running the script. This ensures the theme applies correctly to the browser window.
-
 ```bash
 chmod +x install.sh
 ./install.sh
@@ -77,6 +76,13 @@ Once the script finishes, log out and log back in (or reboot) to see all changes
 
 You can further customize the look using the GNOME Extensions or GNOME Tweaks.
 
-## Issues 
+## Issues
 
 In case the installation didn't go the intended way or something crashed, please create an [issue](https://github.com/PranavU-Coder/macos_rice/issues) to let the developer know so suitable fixes can be patched to make this reliable.
+
+## Credits
+
+- [Ulauncher](https://github.com/Ulauncher/Ulauncher/releases/download/5.15.15/ulauncher_5.15.15_all.deb)
+- [Liquid Glass](https://github.com/kayozxo/ulauncher-liquid-glass)
+- [MacOS Tahoe Icon Theme](https://github.com/vinceliuice/MacTahoe-icon-theme)
+- [MacOS Tahe GTK-Theme](https://github.com/vinceliuice/MacTahoe-gtk-theme.git)

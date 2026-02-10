@@ -29,9 +29,11 @@ export PKG_EXT_MAN=""
 export PKG_PIP=""
 export PKG_PIPX=""
 export PKG_GLIB=""
+export PKG_GNOME_EXT=""
+export PKG_IMAGEMAGICK=""
 
 if [[ "$DISTRO" == "ubuntu" ]] || [[ "$DISTRO" == "debian" ]] || [[ "$LIKE" == *"ubuntu"* ]] || [[ "$LIKE" == *"debian"* ]]; then
-    echo -e "${GREEN}[PASS] Debian/Ubuntu Family${NC}"
+    echo -e "${GREEN}[PASS] Debian/Ubuntu Based Distro${NC}"
     export DISTRO_FAMILY="debian"
     export INSTALL_CMD="sudo apt install -y"
     
@@ -40,9 +42,11 @@ if [[ "$DISTRO" == "ubuntu" ]] || [[ "$DISTRO" == "debian" ]] || [[ "$LIKE" == *
     export PKG_PIP="python3-pip"
     export PKG_PIPX="pipx"
     export PKG_GLIB="libglib2.0-bin"
+    export PKG_GNOME_EXT="gnome-shell-extensions"
+    export PKG_IMAGEMAGICK="imagemagick"
 
 elif [[ "$DISTRO" == "arch" ]] || [[ "$LIKE" == *"arch"* ]]; then
-    echo -e "${GREEN}[PASS] Arch Linux${NC}"
+    echo -e "${GREEN}[PASS] Arch Linux Based Distro${NC}"
     export DISTRO_FAMILY="arch"
     export INSTALL_CMD="sudo pacman -S --noconfirm --needed"
     
@@ -51,17 +55,20 @@ elif [[ "$DISTRO" == "arch" ]] || [[ "$LIKE" == *"arch"* ]]; then
     export PKG_PIP="python-pip"
     export PKG_PIPX="python-pipx"
     export PKG_GLIB="glib2"
+    export PKG_GNOME_EXT="gnome-shell-extensions"
+    export PKG_IMAGEMAGICK="imagemagick"
 
 elif [[ "$DISTRO" == "fedora" ]] || [[ "$LIKE" == *"fedora"* ]]; then
-    echo -e "${GREEN}[PASS] Fedora Family${NC}"
+    echo -e "${GREEN}[PASS] Fedora Based Distro${NC}"
     export DISTRO_FAMILY="fedora"
     export INSTALL_CMD="sudo dnf install -y"
     
-    # for DNF
-    export PKG_EXT_MAN="extension-manager"
+    export PKG_EXT_MAN=""  
     export PKG_PIP="python3-pip"
     export PKG_PIPX="pipx"
     export PKG_GLIB="glib2"
+    export PKG_GNOME_EXT="gnome-extensions-app"  # Only gnome-extensions-app exists in Fedora
+    export PKG_IMAGEMAGICK="ImageMagick"
 
 else
     echo -e "${RED}[FAIL] Unsupported Distribution: $DISTRO${NC}"
