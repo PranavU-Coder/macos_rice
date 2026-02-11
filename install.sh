@@ -206,7 +206,7 @@ fi
 echo ""
 echo -e "${BLUE}[INFO] Installing WhiteSur Wallpapers...${NC}"
 rm -rf /tmp/WhiteSur-wallpapers
-git clone -q "https://github.com/vinceliuice/WhiteSur-wallpapers" --depth=1 /tmp/WhiteSur-wallpapers
+git clone -q "https://github.com/vinceliuice/WhiteSur-wallpapers" /tmp/WhiteSur-wallpapers
 cd /tmp/WhiteSur-wallpapers
 sudo ./install-gnome-backgrounds.sh >/dev/null 2>&1
 echo -e "${GREEN}[OK] WhiteSur wallpapers installed${NC}"
@@ -214,7 +214,7 @@ echo -e "${GREEN}[OK] WhiteSur wallpapers installed${NC}"
 echo ""
 echo -e "${BLUE}[INFO] Installing WhiteSur GTK Theme...${NC}"
 rm -rf /tmp/WhiteSur-gtk-theme
-git clone -q "https://github.com/vinceliuice/WhiteSur-gtk-theme" --depth=1 /tmp/WhiteSur-gtk-theme
+git clone -q "https://github.com/vinceliuice/WhiteSur-gtk-theme" /tmp/WhiteSur-gtk-theme
 
 WALLPAPER_DEST="$HOME/Pictures/Wallpapers"
 mkdir -p "$WALLPAPER_DEST"
@@ -236,9 +236,7 @@ cd ~
 echo ""
 echo -e "${BLUE}[INFO] Applying macOS Sequoia Appearance...${NC}"
 
-# Apply Cupertino-Sonoma cursor theme
 gsettings set org.gnome.desktop.interface cursor-theme 'Cupertino-Sonoma'
-# Apply Cupertino-Sonoma icon theme
 gsettings set org.gnome.desktop.interface icon-theme 'Cupertino-Sonoma'
 echo -e "${GREEN}  ✓ Icon Theme: Cupertino-Sonoma${NC}"
 

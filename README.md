@@ -26,11 +26,13 @@ This script doesn't expect you to have any applications installed, in fact it ca
 </p>
 
 ## Features
-* **Full macOS Theming** (Shell, GTK, Icons, Cursors, Wallpaper)
-* **Spotlight Search** (via Ulauncher with custom theme, this is a bit-broken for the time-being)
-* **Window Effects** (Magic Lamp minimization, Compiz windows)
-* **Smart Dock** (configured Dash-to-Dock)
-* **Blur Effects** (optional high-performance mode, needs to be triggered while installing)
+
+- **Full macOS Theming** (Shell, GTK, Icons, Cursors, Wallpaper)
+- **Spotlight Search** (via Search Light extension with Ctrl+Space keybind)
+- **Window Effects** (Magic Lamp minimization, Compiz windows)
+- **Smart Dock** (configured via Animated Dash2Dock)
+- **Blur Effects** (optional high-performance mode, needs to be triggered while installing)
+
 
 All this with one script btw!
 
@@ -47,10 +49,10 @@ This script is designed strictly for:
 > [!IMPORTANT]
 > **Backup Recommended:** Please ensure you have a backup in case the installation results are not to your taste or something goes woefully wrong. I highly recommend creating a snapshot using **TimeShift** before proceeding.
 
-So Clone this repository:
+So Clone this repository's branch:
 
 ```bash
-git clone https://github.com/PranavU-Coder/macos_rice.git
+git clone https://github.com/PranavU-Coder/macos_rice.git -b sequoia
 cd macos_rice
 ```
 proceed to run the installer-script:
@@ -80,7 +82,6 @@ In case the installation didn't go the intended way or something crashed, please
 
 ## Credits
 
-- [Ulauncher](https://github.com/Ulauncher/Ulauncher/releases/download/5.15.15/ulauncher_5.15.15_all.deb)
-- [Liquid Glass](https://github.com/kayozxo/ulauncher-liquid-glass)
-- [MacOS Tahoe Icon Theme](https://github.com/vinceliuice/MacTahoe-icon-theme)
-- [MacOS Tahe GTK-Theme](https://github.com/vinceliuice/MacTahoe-gtk-theme.git)
+- [Cupertino](https://www.pling.com/p/1102582/)
+- [WhiteSur Wallpaper Theme](https://github.com/vinceliuice/WhiteSur-wallpapers)
+- [WhiteSur GTK-Theme](https://github.com/vinceliuice/WhiteSur-gtk-theme)
