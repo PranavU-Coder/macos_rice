@@ -11,8 +11,6 @@ Ricing your desktop can take hours and maybe even days, so how about I simplify 
 
 This script doesn't expect you to have any applications installed, in fact it can be installed on any fresh debian / arch / RHEL - based systems as long as it has git.
 
-There are plans to add even older-versions of the MacOS feel & experience!
-
 ### Before
 <p align="center">
   <img src="./assets/ubuntu.png" alt="Old Ubuntu Desktop" width="80%">

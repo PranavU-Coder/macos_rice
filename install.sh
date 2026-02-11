@@ -58,47 +58,33 @@ else
         $PKG_IMAGEMAGICK $PKG_EXT_MAN $PKG_PIP $PKG_PIPX $PKG_GLIB $PKG_GNOME_EXT
 fi
 
-
 echo ""
-echo -e "${BLUE}[INFO] Setting up Ulauncher...${NC}"
+echo -e "${BLUE}[INFO] Installing Cupertino-Sonoma Icons...${NC}"
 
-if ! command -v ulauncher &> /dev/null; then
-    if [ "$DISTRO_FAMILY" == "debian" ]; then
-        cd /tmp
-        wget -q -O ulauncher.deb "https://github.com/Ulauncher/Ulauncher/releases/download/5.15.15/ulauncher_5.15.15_all.deb"
-        sudo dpkg -i ulauncher.deb
-        sudo apt install -f -y
-        rm ulauncher.deb
-        echo -e "${GREEN}[OK] Ulauncher installed (.deb)${NC}"
-    elif [ "$DISTRO_FAMILY" == "arch" ]; then
-        # Try AUR helper
-        if command -v yay &> /dev/null; then yay -S --noconfirm ulauncher; 
-        elif command -v paru &> /dev/null; then paru -S --noconfirm ulauncher;
-        else echo -e "${YELLOW}[WARN] Please install 'ulauncher' manually from AUR${NC}"; fi
-    elif [ "$DISTRO_FAMILY" == "fedora" ]; then
-        sudo dnf install -y ulauncher
-    fi
+ICONS_DIR="$HOME/.icons"
+mkdir -p "$ICONS_DIR"
+
+ICON_ARCHIVE=""
+if [ -f "$INSTALLER_DIR/Cupertino-Sonoma.tar.xz" ]; then
+    ICON_ARCHIVE="$INSTALLER_DIR/Cupertino-Sonoma.tar.xz"
 else
-    echo -e "${GREEN}[OK] Ulauncher already installed${NC}"
+    echo -e "${RED}[ERROR] Cupertino-Sonoma.tar.xz not found!${NC}"
+    exit 1
 fi
 
-# Ulauncher Theme
-ULAUNCHER_THEME_DIR="$HOME/.config/ulauncher/user-themes"
-TARGET_THEME_PATH="$ULAUNCHER_THEME_DIR/liquid-glass-dark"
-rm -rf "$TARGET_THEME_PATH" "/tmp/ulauncher-liquid-glass-repo"
-mkdir -p "$ULAUNCHER_THEME_DIR"
-git clone -q "https://github.com/kayozxo/ulauncher-liquid-glass" "/tmp/ulauncher-liquid-glass-repo"
-cp -r "/tmp/ulauncher-liquid-glass-repo/liquid-glass-dark" "$TARGET_THEME_PATH" 2>/dev/null || \
-    cp -r "/tmp/ulauncher-liquid-glass-repo" "$TARGET_THEME_PATH"
+echo -e "${YELLOW}[Extracting] Icon theme to $ICONS_DIR...${NC}"
+tar -xf "$ICON_ARCHIVE" -C "$ICONS_DIR"
 
-# Ulauncher Config
-mkdir -p "$HOME/.config/ulauncher"
-ULAUNCHER_CONFIG="$HOME/.config/ulauncher/settings.json"
-[ ! -f "$ULAUNCHER_CONFIG" ] && echo "{}" > "$ULAUNCHER_CONFIG"
-tmp=$(mktemp)
-jq '."theme-name" = "liquid-glass-dark" | ."clear-input-on-hide" = true | ."hotkey-show-app" = "<Super>space"' \
-    "$ULAUNCHER_CONFIG" > "$tmp" && mv "$tmp" "$ULAUNCHER_CONFIG"
-echo -e "${GREEN}[OK] Ulauncher configured${NC}"
+if [ $? -eq 0 ]; then
+    echo -e "${GREEN}[OK] Cupertino-Sonoma icons installed${NC}"
+else
+    echo -e "${RED}[ERROR] Failed to extract Cupertino-Sonoma icons${NC}"
+    exit 1
+fi
+
+# Disable conflicting extensions
+echo ""
+echo -e "${BLUE}[INFO] Configuring GNOME Settings...${NC}"
 
 gsettings set org.gnome.desktop.interface enable-hot-corners true
 EXTS=(
@@ -139,6 +125,7 @@ declare -A extensions=(
     ["compiz-alike-magic-lamp-effect@hermes83.github.com"]="https://extensions.gnome.org/extension/3740/compiz-alike-magic-lamp-effect/"
     ["Vitals@CoreCoding.com"]="https://extensions.gnome.org/extension/1460/vitals/"
     ["CoverflowAltTab@palatis.blogspot.com"]="https://extensions.gnome.org/extension/97/coverflow-alt-tab/"
+    ["search-light@icedman.github.com"]="https://extensions.gnome.org/extension/5489/search-light/"
 )
 
 if ! command -v gext &> /dev/null; then
@@ -217,64 +204,66 @@ if [ -f "$DOCK_SCHEMA_DIR/gschemas.compiled" ]; then
 fi
 
 echo ""
-echo -e "${BLUE}[INFO] Installing MacTahoe Themes...${NC}"
-rm -rf /tmp/MacTahoe-icon-theme /tmp/MacTahoe-gtk-theme
-git clone -q "https://github.com/vinceliuice/MacTahoe-icon-theme" /tmp/MacTahoe-icon-theme
-cd /tmp/MacTahoe-icon-theme && bash install.sh >/dev/null
+echo -e "${BLUE}[INFO] Installing WhiteSur Wallpapers...${NC}"
+rm -rf /tmp/WhiteSur-wallpapers
+git clone -q "https://github.com/vinceliuice/WhiteSur-wallpapers" --depth=1 /tmp/WhiteSur-wallpapers
+cd /tmp/WhiteSur-wallpapers
+sudo ./install-gnome-backgrounds.sh >/dev/null 2>&1
+echo -e "${GREEN}[OK] WhiteSur wallpapers installed${NC}"
 
-git clone -q "https://github.com/vinceliuice/MacTahoe-gtk-theme.git" --depth=1 /tmp/MacTahoe-gtk-theme
+echo ""
+echo -e "${BLUE}[INFO] Installing WhiteSur GTK Theme...${NC}"
+rm -rf /tmp/WhiteSur-gtk-theme
+git clone -q "https://github.com/vinceliuice/WhiteSur-gtk-theme" --depth=1 /tmp/WhiteSur-gtk-theme
 
 WALLPAPER_DEST="$HOME/Pictures/Wallpapers"
 mkdir -p "$WALLPAPER_DEST"
 if [ -f "$INSTALLER_DIR/assets/wallpaper.jpg" ]; then
-    cp "$INSTALLER_DIR/assets/wallpaper.jpg" "$WALLPAPER_DEST/mactahoe-wallpaper.jpg"
+    cp "$INSTALLER_DIR/assets/wallpaper.jpg" "$WALLPAPER_DEST/whitesur-wallpaper.jpg"
 fi
 
-WALLPAPER_PATH="$WALLPAPER_DEST/mactahoe-wallpaper.jpg"
+WALLPAPER_PATH="$WALLPAPER_DEST/whitesur-wallpaper.jpg"
 
-cd /tmp/MacTahoe-gtk-theme
-./install.sh -n MacTahoe -t all -l --shell -i simple -h bigger --round >/dev/null
+cd /tmp/WhiteSur-gtk-theme
+./install.sh -n WhiteSur -t all -m -N stable -l --shell -i apple -h bigger --round >/dev/null
 
 echo ""
 echo -e "${CYAN}[INFO] Applying Tweaks...${NC}"
 [ -n "$WALLPAPER_PATH" ] && sudo ./tweaks.sh -g -nd -b "$WALLPAPER_PATH" 2>&1 | grep -v "cache file"
 
-cd wallpaper/ && sudo ./install-gnome-backgrounds.sh >/dev/null 2>&1
 cd ~
 
 echo ""
-echo -e "${BLUE}[INFO] Applying macOS Tahoe Appearance...${NC}"
+echo -e "${BLUE}[INFO] Applying macOS Sequoia Appearance...${NC}"
 
-
-gsettings set org.gnome.desktop.interface cursor-theme 'MacTahoe-dark'
-gsettings set org.gnome.desktop.interface icon-theme 'MacTahoe-dark'
+# Apply Cupertino-Sonoma cursor theme
+gsettings set org.gnome.desktop.interface cursor-theme 'Cupertino-Sonoma'
+# Apply Cupertino-Sonoma icon theme
+gsettings set org.gnome.desktop.interface icon-theme 'Cupertino-Sonoma'
+echo -e "${GREEN}  ✓ Icon Theme: Cupertino-Sonoma${NC}"
 
 # Shell Theme
 USER_THEME_UUID="user-theme@gnome-shell-extensions.gcampax.github.com"
 if [ -d "$EXTENSION_DIR/$USER_THEME_UUID/schemas" ]; then
     export GSETTINGS_SCHEMA_DIR="$EXTENSION_DIR/$USER_THEME_UUID/schemas:$GSETTINGS_SCHEMA_DIR"
-    gsettings set org.gnome.shell.extensions.user-theme name 'MacTahoe-Dark'
-    echo -e "${GREEN}  ✓ Shell Theme${NC}"
+    gsettings set org.gnome.shell.extensions.user-theme name 'WhiteSur-Dark'
+    echo -e "${GREEN}  ✓ Shell Theme: WhiteSur-Dark${NC}"
 fi
 
 # GTK & WM Themes
-gsettings set org.gnome.desktop.interface gtk-theme 'MacTahoe-Dark'
+gsettings set org.gnome.desktop.interface gtk-theme 'WhiteSur-Dark'
 gsettings set org.gnome.desktop.wm.preferences theme 'Adwaita'
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 echo -e "${GREEN}  ✓ GTK Themes${NC}"
 
-# Wallpapers
-MACTAHOE_DAY="/usr/share/backgrounds/MacTahoe/MacTahoe-day.jpeg"
-MACTAHOE_NIGHT="/usr/share/backgrounds/MacTahoe/MacTahoe-night.jpeg"
-
-[ -f "$MACTAHOE_DAY" ] && gsettings set org.gnome.desktop.background picture-uri "file://$MACTAHOE_DAY" || \
+if [ -f "$WALLPAPER_PATH" ]; then
     gsettings set org.gnome.desktop.background picture-uri "file://$WALLPAPER_PATH"
-
-[ -f "$MACTAHOE_NIGHT" ] && gsettings set org.gnome.desktop.background picture-uri-dark "file://$MACTAHOE_NIGHT" || \
     gsettings set org.gnome.desktop.background picture-uri-dark "file://$WALLPAPER_PATH"
-
-gsettings set org.gnome.desktop.background picture-options 'zoom'
-echo -e "${GREEN}  ✓ Wallpapers${NC}"
+    gsettings set org.gnome.desktop.background picture-options 'zoom'
+    echo -e "${GREEN}  ✓ Wallpaper set to: $WALLPAPER_PATH${NC}"
+else
+    echo -e "${YELLOW}  [WARN] Wallpaper not found. Please set manually in Settings.${NC}"
+fi
 
 # UI Preferences
 gsettings set org.gnome.desktop.wm.preferences button-layout 'close,minimize,maximize:appmenu'
@@ -321,24 +310,33 @@ if [ -d "$EXTENSION_DIR/$COVERFLOW_UUID/schemas" ]; then
     echo -e "${GREEN}  ✓ CoverFlow Alt-Tab${NC}"
 fi
 
-KEYBIND_PATH="/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
-gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings "['$KEYBIND_PATH']"
-gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:$KEYBIND_PATH name 'Ulauncher'
-gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:$KEYBIND_PATH command 'ulauncher-toggle'
-gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:$KEYBIND_PATH binding '<Super>space'
-gsettings set org.gnome.shell.keybindings toggle-overview "[]"
+SEARCHLIGHT_UUID="search-light@icedman.github.com"
+if [ -d "$EXTENSION_DIR/$SEARCHLIGHT_UUID/schemas" ]; then
+    export GSETTINGS_SCHEMA_DIR="$EXTENSION_DIR/$SEARCHLIGHT_UUID/schemas:$GSETTINGS_SCHEMA_DIR"
+    gsettings set org.gnome.shell.extensions.search-light animation-speed 100.0 2>/dev/null
+    gsettings set org.gnome.shell.extensions.search-light blur-brightness 0.6 2>/dev/null
+    gsettings set org.gnome.shell.extensions.search-light blur-sigma 30.0 2>/dev/null
+    gsettings set org.gnome.shell.extensions.search-light entry-font-size 1 2>/dev/null
+    gsettings set org.gnome.shell.extensions.search-light monitor-count 1 2>/dev/null
+    gsettings set org.gnome.shell.extensions.search-light preferred-monitor 0 2>/dev/null
+    gsettings set org.gnome.shell.extensions.search-light scale-height 0.1 2>/dev/null
+    gsettings set org.gnome.shell.extensions.search-light scale-width 0.1 2>/dev/null
+    gsettings set org.gnome.shell.extensions.search-light shortcut-search "['<Control>space']" 2>/dev/null
+    echo -e "${GREEN}  ✓ Search Light${NC}"
+fi
 
 echo ""
 echo -e "${GREEN}${BOLD}================================================${NC}"
 echo -e "${GREEN}${BOLD}  Installation Complete!${NC}"
-echo -e "${GREEN}  Theme: MacTahoe-Dark${NC}"
-echo -e "${GREEN}  Icons: MacTahoe${NC}"
-echo -e "${GREEN}  Cursor: MacTahoe-dark${NC}"
-echo -e "${GREEN}  Ulauncher: Super + Space${NC}"
+echo -e "${GREEN}  Theme: WhiteSur-Dark${NC}"
+echo -e "${GREEN}  Icons: Cupertino-Sonoma${NC}"
+echo -e "${GREEN}  Cursor: Cupertino-Sonoma${NC}"
 if [ "$FULL_INSTALL" = true ]; then
     echo -e "${GREEN}  Blur Effects: Enabled${NC}"
 fi
-echo -e "${GREEN}  Thank you for choosing to install this script, any additional changes can be made using tweaks and gnome-extensions${NC}"
+echo -e "${GREEN}  Thank you for choosing to install this script,${NC}"
+echo -e "${GREEN}  any additional changes can be made using${NC}"
+echo -e "${GREEN}  tweaks and gnome-extensions${NC}"
 echo -e "${GREEN}  Please reboot for all changes${NC}"
 echo -e "${GREEN}  to take effect.${NC}"
 echo -e "${GREEN}${BOLD}================================================${NC}"
