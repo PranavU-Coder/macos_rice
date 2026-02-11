@@ -11,7 +11,7 @@ Ricing your desktop can take hours and maybe even days, so how about I simplify 
 
 This script doesn't expect you to have any applications installed, in fact it can be installed on any fresh debian / arch / RHEL - based systems as long as it has git.
 
-There are plans to add even older-versions of the MacOS feel & experience!
+Currently, MacOS Sequoia rice is also supported, just switch the branch of this repository from main to "sequoia"
 
 ### Before
 <p align="center">
